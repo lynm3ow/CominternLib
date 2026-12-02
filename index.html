@@ -24,24 +24,24 @@
 }
 body.dark-theme .patch-notes-popup { background: #333333; }
 .patch-notes-popup[hidden] { display: none; }
-.patch-notes-popup__content { flex: 1; min-width: 0; }
-.patch-notes-popup__heading {
-  margin: 0 0 10px;
+.patch-notes-popup.is-behind-statement { visibility: hidden; }
+.patch-notes-popup__open {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
   padding: 0;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  line-height: 1.4;
-  opacity: 0.75;
-}
-.patch-notes-popup__title {
-  display: block;
-  margin-bottom: 6px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
   font-size: 1.05rem;
+  font-weight: 600;
   line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
 }
-.patch-notes-popup p { margin: 0; font-size: 0.9rem; line-height: 1.6; }
+.patch-notes-popup__open:hover { opacity: 0.75; }
+.patch-notes-popup__open:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .patch-notes-popup__close:hover { opacity: 0.65; }
 .patch-notes-popup__close:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .patch-notes-popup__close {
@@ -71,8 +71,7 @@ body.dark-theme .patch-notes-popup { background: #333333; }
     border-radius: 14px;
     animation: patch-notes-slide-up 300ms ease-out both;
   }
-  .patch-notes-popup__heading { margin-bottom: 4px; font-size: 0.7rem; }
-  .patch-notes-popup__title { margin-bottom: 0; font-size: 1rem; }
+  .patch-notes-popup__open { font-size: 1rem; }
   .patch-notes-popup__close {
     display: grid;
     place-items: center;
@@ -365,6 +364,103 @@ body.homepage.category-open {
   padding: 8px 16px !important;
   white-space: normal;
 }
+.statement-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100010;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+.statement-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.statement-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 100020;
+  width: min(640px, calc(100vw - 32px));
+  max-height: min(80vh, 720px);
+  overflow: auto;
+  margin: 0;
+  padding: 20px 24px 24px;
+  box-sizing: border-box;
+  background: var(--bg-color);
+  color: var(--text-color);
+  border: 1px solid var(--chrome-border);
+  border-radius: 4px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -46%) scale(0.96);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.statement-panel.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+.statement-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.statement-panel__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: bold;
+  text-align: left;
+  line-height: 1.35;
+}
+.statement-panel__close {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  border: 1px solid var(--chrome-border);
+  border-radius: 4px;
+}
+.statement-panel__close:hover { background: var(--btn-bg-hover); }
+.statement-panel p {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: left;
+}
+.statement-panel__signoff {
+  margin-bottom: 0;
+}
+body .statement-panel a:not([href*="fems.lol"]),
+body .statement-panel a:not([href*="fems.lol"]):hover,
+body .statement-panel a:not([href*="fems.lol"]):visited,
+body .statement-panel a:not([href*="fems.lol"]):active,
+body.dark-theme .statement-panel a:not([href*="fems.lol"]) {
+  display: inline !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--link-color) !important;
+  font-weight: inherit;
+  text-decoration: underline;
+  opacity: 1;
+}
+body .statement-panel a:not([href*="fems.lol"]):hover {
+  color: var(--link-hover) !important;
+}
 @media (max-width: 768px) {
   body.homepage {
     overflow: visible;
@@ -483,12 +579,9 @@ body.homepage.category-open {
 <title>The Comintern Library</title>
 </head>
 <body class="dark-theme homepage">
-<aside class="patch-notes-popup" aria-label="Latest patch notes">
-<div class="patch-notes-popup__content">
-<h2 class="patch-notes-popup__heading">Large Update - 11.11.2026</h2>
-<strong class="patch-notes-popup__title">Finally fixed the mobile scrolling bug! Clear your site data to make sure it works. Made update history public.</strong>
-</div>
-<button type="button" class="patch-notes-popup__close" data-close-patch-notes aria-label="Dismiss patch notes">&times;</button>
+<aside class="patch-notes-popup" aria-label="Statement">
+<button type="button" class="patch-notes-popup__open" data-open-statement>Statement on AmadeusBolshevik</button>
+<button type="button" class="patch-notes-popup__close" data-close-patch-notes aria-label="Dismiss statement">&times;</button>
 </aside>
 <nav class="m2m-top-nav" aria-label="Site">
 <div class="home-anchor-slot">
@@ -567,6 +660,21 @@ Please contact admin@cominternlibrary.org with any questions, concerns, bugs, an
 </b>
 </p>
 </footer>
+</div>
+
+<div class="statement-backdrop" id="statement-backdrop" hidden></div>
+<div class="statement-panel" id="statement-panel" role="dialog" aria-modal="true" aria-labelledby="statement-title" hidden>
+<div class="statement-panel__header">
+<h2 class="statement-panel__title" id="statement-title">Statement on AmadeusBolshevik</h2>
+<button type="button" class="statement-panel__close" data-close-statement>X</button>
+</div>
+<p>It has come to my attention that an individual that goes by Amadeus Bolshevik has recently released a series of AI generated videos, as well as a vibe-coded website by the name of invariancetech.info marketed as "better than marxists.org." The administration of the Comintern Library condemns this in the strongest possible terms, and frankly, I find it pathetic.</p>
+<p>Going through his substack, it seems Amadeus is a proponent of Invariant marxism, but it also seems he just parrots whatever talking point he heard recently. It is okay to learn about marxism and be a student, as we all are students of marx, but to present yourself as an authority, while having a website made entirely by Claude Code seems disingenuous.</p>
+<p>The Comintern Library will never present itself as "better" than marxists.org, as it serves a different purpose. Our purpose is easily-navigable mobile/pc reading, but we encourage everyone to dive deeper into texts we don't host here on marxists.org.</p>
+<p>As well, our site exists primarily because of the amazing volunteers at marxists.org who have transcribed books of marxism and made them open to the public.</p>
+<p>All of this is to say: do not participate in organization-building (whether it is an AI website, or a discord 'party') if you have nothing of substance to provide other than an attempt to gain recognition for yourself (which I must say is much more obvious and pathetic when that attempt is made by a computer and not you yourself.)</p>
+<p>If you really want to join an organization, please visit <a href="https://intcp.org">intcp.org</a> and read up on that :)</p>
+<p class="statement-panel__signoff">Regards,<br/>- Admin<br/><a href="mailto:admin@cominternlibrary.org">admin@cominternlibrary.org</a></p>
 </div>
 
 <div class="category-backdrop" id="category-backdrop" hidden></div>

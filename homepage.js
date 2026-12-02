@@ -148,6 +148,14 @@
             dismissPatchNotes.closest('.patch-notes-popup').hidden = true;
             return;
         }
+        if (target.closest('[data-open-statement]')) {
+            openStatement();
+            return;
+        }
+        if (target.closest('[data-close-statement]') || target.closest('#statement-backdrop')) {
+            closeStatement();
+            return;
+        }
         if (target.closest('[data-close-panel]')) {
             closeCategory();
             return;
@@ -171,8 +179,48 @@
         openCategory(category, trigger);
     }
 
+    var statementPanel = document.getElementById('statement-panel');
+    var statementBackdrop = document.getElementById('statement-backdrop');
+    var statementNotice = document.querySelector('.patch-notes-popup');
+
+    function openStatement() {
+        if (!statementPanel || !statementBackdrop) {
+            return;
+        }
+        closeCategory();
+        statementPanel.hidden = false;
+        statementBackdrop.hidden = false;
+        void statementPanel.offsetWidth;
+        statementPanel.classList.add('is-open');
+        statementBackdrop.classList.add('is-open');
+        if (statementNotice) {
+            statementNotice.classList.add('is-behind-statement');
+        }
+        var closeBtn = statementPanel.querySelector('[data-close-statement]');
+        if (closeBtn) {
+            closeBtn.focus();
+        }
+    }
+
+    function closeStatement() {
+        if (!statementPanel || !statementBackdrop || statementPanel.hidden) {
+            return;
+        }
+        statementPanel.classList.remove('is-open');
+        statementBackdrop.classList.remove('is-open');
+        statementPanel.hidden = true;
+        statementBackdrop.hidden = true;
+        if (statementNotice) {
+            statementNotice.classList.remove('is-behind-statement');
+        }
+    }
+
     function onDocumentKeydown(event) {
         if (event.key === 'Escape') {
+            if (statementPanel && !statementPanel.hidden) {
+                closeStatement();
+                return;
+            }
             closeCategory();
         }
     }
@@ -184,6 +232,7 @@
         openPanel = null;
         lastTrigger = null;
         closeCategory();
+        closeStatement();
         startUniteFlash();
     }
 
