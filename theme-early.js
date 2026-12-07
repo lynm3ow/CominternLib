@@ -79,8 +79,8 @@
         return path;
     }
 
-    window.M2M_getSiteRootPath = getSiteRootPath;
-    window.M2M_ensureUnderSiteRoot = ensureUnderSiteRoot;
+    window.CLIB_getSiteRootPath = getSiteRootPath;
+    window.CLIB_ensureUnderSiteRoot = ensureUnderSiteRoot;
 
     function ensureDirectoryBase() {
         var head = document.head;
@@ -122,7 +122,7 @@
             }
         } catch (e) {}
         try {
-            var m = document.cookie.match(/(?:^|; )marx2mao_theme=(dark|light|green-dark|green-light)(?:;|$)/);
+            var m = document.cookie.match(/(?:^|; )comlib_theme=(dark|light|green-dark|green-light)(?:;|$)/);
             if (m) {
                 return m[1];
             }

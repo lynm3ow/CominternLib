@@ -1,10 +1,10 @@
 (function () {
     'use strict';
 
-    if (window.__M2M_HOMEPAGE_JS) {
+    if (window.__CLIB_HOMEPAGE_JS) {
         return;
     }
-    window.__M2M_HOMEPAGE_JS = true;
+    window.__CLIB_HOMEPAGE_JS = true;
 
     var PHRASES = [
         "Workers of the world, unite!",
@@ -236,10 +236,10 @@
         startUniteFlash();
     }
 
-    window.M2M_initHomepage = initHomepage;
+    window.CLIB_initHomepage = initHomepage;
 
-    var prevAfterNav = window.M2M_afterNavigation;
-    window.M2M_afterNavigation = function () {
+    var prevAfterNav = window.CLIB_afterNavigation;
+    window.CLIB_afterNavigation = function () {
         if (typeof prevAfterNav === 'function') {
             prevAfterNav();
         }

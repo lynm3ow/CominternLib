@@ -145,7 +145,7 @@ body.dark-theme .featured-banner__logo--dark {
 body.homepage {
   overflow: hidden;
 }
-html.m2m-has-top-nav body.homepage {
+html.clib-has-top-nav body.homepage {
   padding-top: 0;
 }
 body.homepage.category-open {
@@ -161,7 +161,7 @@ body.homepage.category-open {
   width: 100%;
   height: 100dvh;
   height: 100svh;
-  padding-top: var(--m2m-top-nav-pad, 52px);
+  padding-top: var(--clib-top-nav-pad, 52px);
   padding-bottom: clamp(72px, 10vh, 96px);
   padding-left: 8px;
   padding-right: 8px;
@@ -218,7 +218,7 @@ body.dark-theme .homepage-foot .sister-site a:hover { color: #85c993 !important;
 .homepage-orbit {
   --orbit-design: 832;
   --orbit-label-scale: 1.5;
-  --orbit-fit: min(96vw, calc(100svh - var(--m2m-top-nav-pad, 52px) - clamp(72px, 10vh, 96px) - 11rem));
+  --orbit-fit: min(96vw, calc(100svh - var(--clib-top-nav-pad, 52px) - clamp(72px, 10vh, 96px) - 11rem));
   --orbit-size: var(--orbit-fit);
   --orbit-logo-width: calc(var(--orbit-size) * 650 / var(--orbit-design));
   --orbit-logo-height: calc(var(--orbit-logo-width) * 256 / 425);
@@ -240,7 +240,7 @@ body.dark-theme .homepage-foot .sister-site a:hover { color: #85c993 !important;
     margin-top: 16px;
   }
   .homepage-orbit {
-    --orbit-fit: min(998px, 115.2vw, calc(1.2 * (100svh - var(--m2m-top-nav-pad, 52px) - clamp(72px, 10vh, 96px) - 11rem)));
+    --orbit-fit: min(998px, 115.2vw, calc(1.2 * (100svh - var(--clib-top-nav-pad, 52px) - clamp(72px, 10vh, 96px) - 11rem)));
   }
   @supports (width: 1cqh) {
     .homepage-orbit {
@@ -591,7 +591,7 @@ body.green-theme.dark-theme .statement-panel {
 <button type="button" class="patch-notes-popup__open" data-open-statement>New sister site - gemeinwesen.net</button>
 <button type="button" class="patch-notes-popup__close" data-close-patch-notes aria-label="Dismiss statement">&times;</button>
 </aside>
-<nav class="m2m-top-nav" aria-label="Site">
+<nav class="clib-top-nav" aria-label="Site">
 <div class="home-anchor-slot">
 <a class="home-button" href="updates.html">Updates</a>
 </div>

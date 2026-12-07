@@ -14,12 +14,12 @@
     --chrome-muted: rgba(90, 90, 90, 0.08);
     --theme-sync-duration: 0.2s;
     --main-image-fade-duration: 0.14s;
-    --m2m-top-nav-pad: 0px;
-    --m2m-top-nav-slide-duration: 0.2s;
-    --m2m-top-nav-slide-ease: ease;
-    --m2m-top-nav-bg: #ececf0;
-    --m2m-top-nav-fg: #141414;
-    --m2m-top-nav-border: #c4c4cc;
+    --clib-top-nav-pad: 0px;
+    --clib-top-nav-slide-duration: 0.2s;
+    --clib-top-nav-slide-ease: ease;
+    --clib-top-nav-bg: #ececf0;
+    --clib-top-nav-fg: #141414;
+    --clib-top-nav-border: #c4c4cc;
 }
 
 body.dark-theme {
@@ -34,19 +34,19 @@ body.dark-theme {
     --chrome-bg: #333333;
     --chrome-border: #444444;
     --chrome-muted: rgba(255, 255, 255, 0.06);
-    --m2m-top-nav-bg: #0a0a0a;
-    --m2m-top-nav-fg: #f0f0f0;
-    --m2m-top-nav-border: #2a2a2a;
+    --clib-top-nav-bg: #0a0a0a;
+    --clib-top-nav-fg: #f0f0f0;
+    --clib-top-nav-border: #2a2a2a;
 }
 body {
   font-family: 'Lora', Georgia, serif;
   line-height: 1.6;
   background-color: var(--bg-color);
   color: var(--text-color);
-  transition: background-color var(--theme-sync-duration) ease, color var(--theme-sync-duration) ease, padding-top var(--m2m-top-nav-slide-duration) var(--m2m-top-nav-slide-ease);
+  transition: background-color var(--theme-sync-duration) ease, color var(--theme-sync-duration) ease, padding-top var(--clib-top-nav-slide-duration) var(--clib-top-nav-slide-ease);
 }
-html.m2m-has-top-nav body {
-  padding-top: var(--m2m-top-nav-pad);
+html.clib-has-top-nav body {
+  padding-top: var(--clib-top-nav-pad);
 }
 body:not(.dark-theme) {
   --bg-color: #ffffff;
@@ -57,9 +57,9 @@ body:not(.dark-theme) {
   --chrome-bg: #5a5a5a;
   --chrome-border: #4a4a4a;
   --chrome-muted: rgba(90, 90, 90, 0.08);
-  --m2m-top-nav-bg: #ececf0;
-  --m2m-top-nav-fg: #141414;
-  --m2m-top-nav-border: #c4c4cc;
+  --clib-top-nav-bg: #ececf0;
+  --clib-top-nav-fg: #141414;
+  --clib-top-nav-border: #c4c4cc;
 }
 /* Green-light and green-dark pair the site's existing light/dark layouts with
    the deep green palette used by our sister site. */
@@ -75,9 +75,9 @@ body.green-theme:not(.dark-theme) {
   --chrome-bg: #28663b;
   --chrome-border: #1d512e;
   --chrome-muted: rgba(40, 102, 59, 0.09);
-  --m2m-top-nav-bg: #dce8d8;
-  --m2m-top-nav-fg: #172519;
-  --m2m-top-nav-border: #a8bea4;
+  --clib-top-nav-bg: #dce8d8;
+  --clib-top-nav-fg: #172519;
+  --clib-top-nav-border: #a8bea4;
 }
 body.green-theme.dark-theme {
   --bg-color: #07150d;
@@ -91,9 +91,9 @@ body.green-theme.dark-theme {
   --chrome-bg: #153522;
   --chrome-border: #2d5237;
   --chrome-muted: rgba(143, 204, 154, 0.08);
-  --m2m-top-nav-bg: #091b10;
-  --m2m-top-nav-fg: #d9e8da;
-  --m2m-top-nav-border: #24432d;
+  --clib-top-nav-bg: #091b10;
+  --clib-top-nav-fg: #d9e8da;
+  --clib-top-nav-border: #24432d;
 }
 .theme-controls { display: inline-flex; align-items: center; gap: 8px; }
 .green-toggle-checkbox { position: absolute; width: 1px; height: 1px; opacity: 0; }
@@ -179,7 +179,7 @@ a[href*="fems.lol"]:hover {
 .work-text .work-h {
   margin: 1.25rem 0 0.5rem;
 }
-.m2m-top-nav {
+.clib-top-nav {
   box-sizing: border-box;
   position: fixed;
   left: 0;
@@ -196,23 +196,23 @@ a[href*="fems.lol"]:hover {
   margin: 0;
   padding: 10px 16px;
   min-height: 52px;
-  background-color: var(--m2m-top-nav-bg);
-  color: var(--m2m-top-nav-fg);
-  border-bottom: 1px solid var(--m2m-top-nav-border);
+  background-color: var(--clib-top-nav-bg);
+  color: var(--clib-top-nav-fg);
+  border-bottom: 1px solid var(--clib-top-nav-border);
   transform: translate3d(0, 0, 0);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  transition: background-color var(--theme-sync-duration) ease, border-color var(--theme-sync-duration) ease, color var(--theme-sync-duration) ease, transform var(--m2m-top-nav-slide-duration) var(--m2m-top-nav-slide-ease);
+  transition: background-color var(--theme-sync-duration) ease, border-color var(--theme-sync-duration) ease, color var(--theme-sync-duration) ease, transform var(--clib-top-nav-slide-duration) var(--clib-top-nav-slide-ease);
 }
-.m2m-top-nav.m2m-top-nav--scroll-hidden {
+.clib-top-nav.clib-top-nav--scroll-hidden {
   transform: translate3d(0, -100%, 0);
   pointer-events: none;
 }
-.m2m-top-nav.m2m-top-nav--theme-only {
+.clib-top-nav.clib-top-nav--theme-only {
   justify-content: flex-end;
 }
-.m2m-top-nav .home-anchor-slot,
-.m2m-top-nav .theme-toggle-container {
+.clib-top-nav .home-anchor-slot,
+.clib-top-nav .theme-toggle-container {
   position: static !important;
   top: auto !important;
   left: auto !important;
@@ -222,7 +222,7 @@ a[href*="fems.lol"]:hover {
   margin: 0;
   pointer-events: auto;
 }
-.m2m-top-nav .home-button {
+.clib-top-nav .home-button {
   margin-top: 0;
   margin-bottom: 0;
 }
@@ -433,18 +433,18 @@ a.collection-recommended-btn {
 }
 @media (max-width: 768px) {
   :root {
-    --m2m-top-nav-slide-duration: 0.2s;
-    --m2m-top-nav-slide-ease: ease;
+    --clib-top-nav-slide-duration: 0.2s;
+    --clib-top-nav-slide-ease: ease;
   }
   body {
-  padding-top: var(--m2m-top-nav-pad);
+  padding-top: var(--clib-top-nav-pad);
   padding-left: 12px;
   padding-right: 12px;
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
 }
-.m2m-top-nav {
+.clib-top-nav {
   margin-left: -12px;
   margin-right: -12px;
   width: calc(100% + 24px);

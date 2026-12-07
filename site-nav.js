@@ -6,10 +6,10 @@
     var topNavBound = false;
 
     function setupTopNavAutoHide() {
-        var nav = document.querySelector('.m2m-top-nav');
+        var nav = document.querySelector('.clib-top-nav');
         if (!nav) {
-            document.documentElement.classList.remove('m2m-has-top-nav');
-            document.documentElement.style.removeProperty('--m2m-top-nav-pad');
+            document.documentElement.classList.remove('clib-has-top-nav');
+            document.documentElement.style.removeProperty('--clib-top-nav-pad');
             if (topNavBound && topNavScrollHandler) {
                 window.removeEventListener('scroll', topNavScrollHandler);
                 window.removeEventListener('resize', topNavResizeHandler);
@@ -31,7 +31,7 @@
             }
         }
 
-        document.documentElement.classList.add('m2m-has-top-nav');
+        document.documentElement.classList.add('clib-has-top-nav');
 
         function scrollYNow() {
             return window.pageYOffset || window.scrollY || document.documentElement.scrollTop || 0;
@@ -43,13 +43,13 @@
         var scrollTicking = false;
 
         function measureNavHeight() {
-            var wasHidden = nav.classList.contains('m2m-top-nav--scroll-hidden');
-            nav.classList.remove('m2m-top-nav--scroll-hidden');
+            var wasHidden = nav.classList.contains('clib-top-nav--scroll-hidden');
+            nav.classList.remove('clib-top-nav--scroll-hidden');
             navH = Math.round(nav.getBoundingClientRect().height);
             if (wasHidden) {
-                nav.classList.add('m2m-top-nav--scroll-hidden');
+                nav.classList.add('clib-top-nav--scroll-hidden');
             }
-            document.documentElement.style.setProperty('--m2m-top-nav-pad', navH + 'px');
+            document.documentElement.style.setProperty('--clib-top-nav-pad', navH + 'px');
         }
 
         function setCollapsed(c) {
@@ -58,9 +58,9 @@
             }
             collapsed = c;
             if (c) {
-                nav.classList.add('m2m-top-nav--scroll-hidden');
+                nav.classList.add('clib-top-nav--scroll-hidden');
             } else {
-                nav.classList.remove('m2m-top-nav--scroll-hidden');
+                nav.classList.remove('clib-top-nav--scroll-hidden');
             }
         }
 
@@ -107,18 +107,18 @@
         topNavBound = true;
     }
 
-    window.M2M_setupTopNavAutoHide = setupTopNavAutoHide;
+    window.CLIB_setupTopNavAutoHide = setupTopNavAutoHide;
 
     function getSiteRootPath() {
-        if (typeof window.M2M_getSiteRootPath === 'function') {
-            return window.M2M_getSiteRootPath();
+        if (typeof window.CLIB_getSiteRootPath === 'function') {
+            return window.CLIB_getSiteRootPath();
         }
         return '';
     }
 
     function ensureUnderSiteRoot(pathname, root) {
-        if (typeof window.M2M_ensureUnderSiteRoot === 'function') {
-            return window.M2M_ensureUnderSiteRoot(pathname, root);
+        if (typeof window.CLIB_ensureUnderSiteRoot === 'function') {
+            return window.CLIB_ensureUnderSiteRoot(pathname, root);
         }
         return pathname || '/';
     }
@@ -156,7 +156,7 @@
         return resolved;
     }
 
-    function m2mCollectionIndexHref() {
+    function clibCollectionIndexHref() {
         var segs = stripSiteRootSegments(
             location.pathname.replace(/\/+$/, '').split('/').filter(Boolean)
         );
@@ -174,7 +174,7 @@
     }
 
     var TOP_NAV_CHROME_HTML =
-        '<nav class="m2m-top-nav" aria-label="Site">' +
+        '<nav class="clib-top-nav" aria-label="Site">' +
         '<div class="home-anchor-slot">' +
         '<a class="home-button" href="#">Back</a>' +
         '</div>' +
@@ -251,9 +251,9 @@
         }
         try {
             document.body.insertAdjacentHTML('afterbegin', TOP_NAV_CHROME_HTML);
-            var backA = document.querySelector('.m2m-top-nav .home-button');
+            var backA = document.querySelector('.clib-top-nav .home-button');
             if (backA) {
-                backA.setAttribute('href', m2mCollectionIndexHref());
+                backA.setAttribute('href', clibCollectionIndexHref());
             }
             rewriteRelativeResourceUrls(document.body, pageUrl);
             return true;
@@ -266,8 +266,8 @@
         var canonicalUrl = resolveFetchUrl(location.href).href;
         updateDirectoryBase(canonicalUrl);
         rewriteRelativeResourceUrls(document.body, canonicalUrl);
-        if (ensureFloatingChrome(canonicalUrl) && typeof window.M2M_afterNavigation === 'function') {
-            window.M2M_afterNavigation();
+        if (ensureFloatingChrome(canonicalUrl) && typeof window.CLIB_afterNavigation === 'function') {
+            window.CLIB_afterNavigation();
         } else {
             setupTopNavAutoHide();
         }
@@ -325,7 +325,7 @@
     }
 
     function ensureHomepageModule(done) {
-        if (typeof window.M2M_initHomepage === 'function') {
+        if (typeof window.CLIB_initHomepage === 'function') {
             done();
             return;
         }
@@ -356,14 +356,14 @@
 
     function syncPageHead(fromDoc) {
         document.title = fromDoc.title;
-        var oldPageStyles = document.head.querySelectorAll('style[data-m2m-page]');
+        var oldPageStyles = document.head.querySelectorAll('style[data-clib-page]');
         for (var o = 0; o < oldPageStyles.length; o++) {
             oldPageStyles[o].parentNode.removeChild(oldPageStyles[o]);
         }
         var newStyles = fromDoc.head.querySelectorAll('style');
         for (var s = 0; s < newStyles.length; s++) {
             var clone = newStyles[s].cloneNode(true);
-            clone.setAttribute('data-m2m-page', '');
+            clone.setAttribute('data-clib-page', '');
             document.head.appendChild(clone);
         }
     }
@@ -401,10 +401,10 @@
         rewriteRelativeResourceUrls(document.body, canonicalUrl);
         runInlinePageScripts();
         ensureHomepageModule(function () {
-            if (typeof window.M2M_afterNavigation === 'function') {
-                window.M2M_afterNavigation();
-            } else if (typeof window.M2M_initHomepage === 'function') {
-                window.M2M_initHomepage();
+            if (typeof window.CLIB_afterNavigation === 'function') {
+                window.CLIB_afterNavigation();
+            } else if (typeof window.CLIB_initHomepage === 'function') {
+                window.CLIB_initHomepage();
             }
         });
         window.scrollTo(0, scrollTop === undefined ? 0 : scrollTop);
@@ -449,7 +449,7 @@
                 var scrollTarget = options.popstate ? scrollByUrl[resolved.href] || 0 : 0;
                 applyFetchedPage(doc, fetchUrl.href, scrollTarget);
                 if (!options.popstate) {
-                    history.pushState({ m2m: true }, '', fetchUrl.href);
+                    history.pushState({ clib: true }, '', fetchUrl.href);
                 }
             })
             .catch(function () {
@@ -513,8 +513,8 @@
         }
     }
 
-    if (!window.__M2M_NAVIGATION) {
-        window.__M2M_NAVIGATION = true;
+    if (!window.__CLIB_NAVIGATION) {
+        window.__CLIB_NAVIGATION = true;
         document.addEventListener('click', function (ev) {
             var a = findNavAnchor(ev.target);
             if (!shouldInterceptLink(a, ev)) {
