@@ -23,6 +23,14 @@
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
 }
 body.dark-theme .patch-notes-popup { background: #333333; }
+body.green-theme:not(.dark-theme) .patch-notes-popup {
+  background: #dce8d8;
+  border-color: #a8bea4;
+}
+body.green-theme.dark-theme .patch-notes-popup {
+  background: #153522;
+  border-color: #2d5237;
+}
 .patch-notes-popup[hidden] { display: none; }
 .patch-notes-popup.is-behind-statement { visibility: hidden; }
 .patch-notes-popup__open {
@@ -174,6 +182,18 @@ body.homepage.category-open {
 .homepage-foot .homepage-cookbook {
   margin: 0 0 clamp(4px, 0.8vh, 8px);
 }
+.homepage-foot .sister-site { margin: 0 0 clamp(4px, 0.8vh, 8px); }
+.homepage-foot .sister-site a,
+.homepage-foot .sister-site a:visited,
+.homepage-foot .sister-site a:hover {
+  display: inline !important; padding: 0 !important; margin: 0 !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  background: transparent !important; color: #28723c !important;
+  text-decoration: underline; font-weight: 700;
+}
+body.dark-theme .homepage-foot .sister-site a,
+body.dark-theme .homepage-foot .sister-site a:visited,
+body.dark-theme .homepage-foot .sister-site a:hover { color: #85c993 !important; }
 .homepage-banner,
 .homepage-foot {
   flex: 0 0 auto;
@@ -398,6 +418,14 @@ body.homepage.category-open {
   pointer-events: none;
   transition: opacity 0.18s ease, transform 0.18s ease;
 }
+body.green-theme:not(.dark-theme) .statement-panel {
+  background: #eef3e9;
+  border-color: #a8bea4;
+}
+body.green-theme.dark-theme .statement-panel {
+  background: #07150d;
+  border-color: #2d5237;
+}
 .statement-panel.is-open {
   opacity: 1;
   pointer-events: auto;
@@ -560,7 +588,7 @@ body.homepage.category-open {
 </head>
 <body class="dark-theme homepage">
 <aside class="patch-notes-popup" aria-label="Statement">
-<button type="button" class="patch-notes-popup__open" data-open-statement>12.2.2026 / Statement on AmadeusBolshevik</button>
+<button type="button" class="patch-notes-popup__open" data-open-statement>New sister site - gemeinwesen.net</button>
 <button type="button" class="patch-notes-popup__close" data-close-patch-notes aria-label="Dismiss statement">&times;</button>
 </aside>
 <nav class="m2m-top-nav" aria-label="Site">
@@ -632,6 +660,7 @@ body.homepage.category-open {
 <p class="homepage-cookbook">
 <a href="Cookbook/Index.html">The Communist's Cookbook</a>
 </p>
+<p class="sister-site">Our sister site: <a href="https://gemeinwesen.net" target="_blank" rel="noopener noreferrer">gemeinwesen.net</a></p>
 <p>
 <b>
 <font size="-1">
@@ -645,16 +674,10 @@ Please contact admin@cominternlibrary.org with any questions, concerns, bugs, an
 <div class="statement-backdrop" id="statement-backdrop" hidden></div>
 <div class="statement-panel" id="statement-panel" role="dialog" aria-modal="true" aria-labelledby="statement-title" hidden>
 <div class="statement-panel__header">
-<h2 class="statement-panel__title" id="statement-title">Statement on AmadeusBolshevik</h2>
+<h2 class="statement-panel__title" id="statement-title">New sister site - gemeinwesen.net</h2>
 <button type="button" class="statement-panel__close" data-close-statement>X</button>
 </div>
-<p>It has come to my attention that an individual that goes by Amadeus Bolshevik has recently released a series of AI generated videos, as well as a vibe-coded website by the name of invariancetech.info marketed as "better than marxists.org." The administration of the Comintern Library condemns this in the strongest possible terms, and frankly, I find it pathetic.</p>
-<p>Going through his substack, it seems Amadeus is a proponent of Invariant marxism, but it also seems he just parrots whatever talking point he heard recently. It is okay to learn about marxism and be a student, as we all are students of marx, but to present yourself as an authority, while having a website made entirely by Claude Code seems disingenuous.</p>
-<p>The Comintern Library will never present itself as "better" than marxists.org, as it serves a different purpose. Our purpose is easily-navigable mobile/pc reading, but we encourage everyone to dive deeper into texts we don't host here on marxists.org.</p>
-<p>As well, our site exists primarily because of the amazing volunteers at marxists.org who have transcribed books of marxism and made them open to the public.</p>
-<p>All of this is to say: do not participate in organization-building (whether it is an AI website, or a discord 'party') if you have nothing of substance to provide other than an attempt to gain recognition for yourself (which I must say is much more obvious and pathetic when that attempt is made by a computer and not you yourself.)</p>
-<p>If you really want to join an organization, please visit <a href="https://intcp.org">intcp.org</a> and read up on that :)</p>
-<p class="statement-panel__signoff">Regards,<br/>- Admin<br/><a href="mailto:admin@cominternlibrary.org">admin@cominternlibrary.org</a></p>
+<p>A friend of mine has developed a new theoretical journaling site, as well as hosting niche texts that are not on here. The green theme has been added because of it. Please take the time to visit gemeinwesen.net if you enjoy this site, it's another amazing project, and the new sister site of the comintern library.</p>
 </div>
 
 <div class="category-backdrop" id="category-backdrop" hidden></div>

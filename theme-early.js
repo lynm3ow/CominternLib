@@ -117,12 +117,12 @@
     function readTheme() {
         try {
             var t = localStorage.getItem('theme');
-            if (t === 'dark' || t === 'light') {
+            if (t === 'dark' || t === 'light' || t === 'green-dark' || t === 'green-light') {
                 return t;
             }
         } catch (e) {}
         try {
-            var m = document.cookie.match(/(?:^|; )marx2mao_theme=(dark|light)(?:;|$)/);
+            var m = document.cookie.match(/(?:^|; )marx2mao_theme=(dark|light|green-dark|green-light)(?:;|$)/);
             if (m) {
                 return m[1];
             }
@@ -135,11 +135,8 @@
             return;
         }
         var theme = readTheme();
-        if (theme === 'light') {
-            b.classList.remove('dark-theme');
-        } else {
-            b.classList.add('dark-theme');
-        }
+        b.classList.toggle('dark-theme', theme === 'dark' || theme === 'green-dark');
+        b.classList.toggle('green-theme', theme === 'green-dark' || theme === 'green-light');
     }
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', applyBodyTheme);
