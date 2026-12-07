@@ -85,6 +85,7 @@
     }
 
     window.M2M_afterNavigation = function () {
+        ensureGreenToggle();
         applyTheme(readTheme(), false);
         if (typeof window.M2M_setupTopNavAutoHide === 'function') {
             window.M2M_setupTopNavAutoHide();
