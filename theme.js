@@ -7,10 +7,10 @@
     function readTheme() {
         try {
             var t = localStorage.getItem(STORAGE_KEY);
-            if (t === 'dark' || t === 'light' || t === 'green-dark' || t === 'green-light') return t;
+            if (t === 'dark' || t === 'light') return t;
         } catch (e) {}
         try {
-            var m = document.cookie.match(new RegExp('(?:^|; )' + COOKIE_NAME + '=(dark|light|green-dark|green-light)(?:;|$)'));
+            var m = document.cookie.match(new RegExp('(?:^|; )' + COOKIE_NAME + '=(dark|light)(?:;|$)'));
             if (m) return m[1];
         } catch (e2) {}
         return 'dark';
@@ -27,14 +27,10 @@
         var body = document.body;
         if (!body) return;
         var themeToggle = document.getElementById('theme-toggle');
-        var greenToggle = document.getElementById('green-theme-toggle');
-        var isDark = theme === 'dark' || theme === 'green-dark';
-        var isGreen = theme === 'green-dark' || theme === 'green-light';
+        var isDark = theme === 'dark';
         if (isDark) body.classList.add('dark-theme');
         else body.classList.remove('dark-theme');
-        body.classList.toggle('green-theme', isGreen);
         if (themeToggle) themeToggle.checked = isDark;
-        if (greenToggle) greenToggle.checked = isGreen;
         var mainImage = document.getElementById('mainImage');
         if (!mainImage) return;
         var darkSrc = mainImage.getAttribute('data-dark-src');
@@ -85,7 +81,6 @@
     }
 
     window.CLIB_afterNavigation = function () {
-        ensureGreenToggle();
         applyTheme(readTheme(), false);
         if (typeof window.CLIB_setupTopNavAutoHide === 'function') {
             window.CLIB_setupTopNavAutoHide();
@@ -97,19 +92,7 @@
         document.addEventListener('change', function (e) {
             var t = e.target;
             if (!t || t.id !== 'theme-toggle') return;
-            var current = readTheme();
-            var green = current === 'green-dark' || current === 'green-light';
-            var theme = (t.checked ? 'dark' : 'light');
-            if (green) theme = 'green-' + theme;
-            writeTheme(theme);
-            applyTheme(theme, true);
-        });
-        document.addEventListener('change', function (e) {
-            var t = e.target;
-            if (!t || t.id !== 'green-theme-toggle') return;
-            var current = readTheme();
-            var dark = current === 'dark' || current === 'green-dark';
-            var theme = t.checked ? (dark ? 'green-dark' : 'green-light') : (dark ? 'dark' : 'light');
+            var theme = t.checked ? 'dark' : 'light';
             writeTheme(theme);
             applyTheme(theme, true);
         });
@@ -117,29 +100,11 @@
     if (!window.__CLIB_THEME_STORAGE) {
         window.__CLIB_THEME_STORAGE = true;
         window.addEventListener('storage', function (e) {
-            if (e.key === STORAGE_KEY && (e.newValue === 'dark' || e.newValue === 'light' || e.newValue === 'green-dark' || e.newValue === 'green-light')) {
+            if (e.key === STORAGE_KEY && (e.newValue === 'dark' || e.newValue === 'light')) {
                 applyTheme(e.newValue, true);
             }
         });
     }
-
-    function ensureGreenToggle() {
-        if (document.getElementById('green-theme-toggle')) return;
-        var themeToggle = document.getElementById('theme-toggle');
-        if (!themeToggle) return;
-        var container = themeToggle.closest('.theme-toggle-container');
-        if (!container) return;
-        var controls = container.parentNode;
-        if (!controls.classList.contains('theme-controls')) {
-            var wrap = document.createElement('div');
-            wrap.className = 'theme-controls';
-            controls.insertBefore(wrap, container);
-            wrap.appendChild(container);
-            controls = wrap;
-        }
-        controls.insertAdjacentHTML('beforeend', '<input class="green-toggle-checkbox" id="green-theme-toggle" type="checkbox" aria-label="Green color theme"/><label class="green-toggle-label" for="green-theme-toggle" title="Toggle green theme">GREEN</label>');
-    }
-    ensureGreenToggle();
 
     applyTheme(readTheme(), false);
 })();

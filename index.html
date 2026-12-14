@@ -23,14 +23,6 @@
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
 }
 body.dark-theme .patch-notes-popup { background: #333333; }
-body.green-theme:not(.dark-theme) .patch-notes-popup {
-  background: #dce8d8;
-  border-color: #a8bea4;
-}
-body.green-theme.dark-theme .patch-notes-popup {
-  background: #153522;
-  border-color: #2d5237;
-}
 .patch-notes-popup[hidden] { display: none; }
 .patch-notes-popup.is-behind-statement { visibility: hidden; }
 .patch-notes-popup__open {
@@ -418,14 +410,6 @@ body.dark-theme .homepage-foot .sister-site a:hover { color: #85c993 !important;
   pointer-events: none;
   transition: opacity 0.18s ease, transform 0.18s ease;
 }
-body.green-theme:not(.dark-theme) .statement-panel {
-  background: #eef3e9;
-  border-color: #a8bea4;
-}
-body.green-theme.dark-theme .statement-panel {
-  background: #07150d;
-  border-color: #2d5237;
-}
 .statement-panel.is-open {
   opacity: 1;
   pointer-events: auto;
@@ -588,7 +572,7 @@ body.green-theme.dark-theme .statement-panel {
 </head>
 <body class="dark-theme homepage">
 <aside class="patch-notes-popup" aria-label="Statement">
-<button type="button" class="patch-notes-popup__open" data-open-statement>New sister site - gemeinwesen.net</button>
+<button type="button" class="patch-notes-popup__open" data-open-statement>READ: new analytics</button>
 <button type="button" class="patch-notes-popup__close" data-close-patch-notes aria-label="Dismiss statement">&times;</button>
 </aside>
 <nav class="clib-top-nav" aria-label="Site">
@@ -674,10 +658,18 @@ Please contact admin@cominternlibrary.org with any questions, concerns, bugs, an
 <div class="statement-backdrop" id="statement-backdrop" hidden></div>
 <div class="statement-panel" id="statement-panel" role="dialog" aria-modal="true" aria-labelledby="statement-title" hidden>
 <div class="statement-panel__header">
-<h2 class="statement-panel__title" id="statement-title">New sister site - gemeinwesen.net</h2>
+<h2 class="statement-panel__title" id="statement-title">READ: new analytics</h2>
 <button type="button" class="statement-panel__close" data-close-statement>X</button>
 </div>
-<p>A friend of mine has developed a new theoretical journaling site, as well as hosting niche texts that are not on here. The green theme has been added because of it. Please take the time to visit gemeinwesen.net if you enjoy this site, it's another amazing project, and the new sister site of the comintern library.</p>
+<p>Hey all, I know there are very real privacy concerns with analytics, and I don't want to add anything Google or other corporations can see. I wanted to see visitor counts, so I added GoatCounter. It's private, free, and they don't sell your data.</p>
+<p>If you want to opt out with uBlock Origin:</p>
+<ol>
+<li>Open the uBlock Origin dashboard by clicking its toolbar icon and then the gear icon.</li>
+<li>Open <strong>My filters</strong>, add this rule, and click <strong>Apply changes</strong>:<br/><code>||gc.zgo.at/count.js$script,domain=cominternlibrary.org</code></li>
+<li>Reload this page.</li>
+</ol>
+<p>Thanks for understanding. Please email admin@cominternlibrary.org with any concerns.</p>
+<p class="statement-panel__signoff">- Admin</p>
 </div>
 
 <div class="category-backdrop" id="category-backdrop" hidden></div>
@@ -749,5 +741,7 @@ Please contact admin@cominternlibrary.org with any questions, concerns, bugs, an
 <script src="theme.js"></script>
 <script src="homepage.js"></script>
 <script src="site-nav.js"></script>
+<script data-goatcounter="https://lyn.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
